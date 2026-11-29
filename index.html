@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanna's Christmas Wishlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#f7dfe3; --blush-deep:#e8b4bd; --rose:#b76e79; --rose-dark:#8e4a56;
+    --cream:#fffdf9; --ivory:#fdf3ec; --ink:#4a3a3e; --muted:#8a7a80; --line:#eedde0;
+    --gold:#c9a86a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cormorant Garamond',Georgia,serif;background:var(--cream);color:var(--ink);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:3rem;line-height:1.1;text-align:center;color:var(--rose-dark);margin:8px 0 4px}
+  .subtitle{text-align:center;color:var(--muted);font-family:'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;margin:0 0 8px}
+  .rule{width:90px;height:1px;background:var(--gold);margin:18px auto}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(183,110,121,.08)}
+  .intro{background:var(--ivory);border-radius:14px;padding:18px 20px;margin:20px 0}
+  .intro p{margin:6px 0}
+  .muted{color:var(--muted);font-size:.95em}
+  .small{font-size:.9em;color:var(--muted)}
+  /* picker */
+  .picker-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+  .picker-btn{font-family:'Jost',sans-serif;font-size:1rem;letter-spacing:.04em;padding:18px 12px;border-radius:12px;border:1px solid var(--blush-deep);background:#fff;color:var(--rose-dark);cursor:pointer}
+  .picker-btn:hover{background:var(--blush)}
+  .picker-btn.wide{grid-column:1 / -1;background:var(--rose);color:#fff;border-color:var(--rose)}
+  .picker-btn.wide:hover{background:var(--rose-dark)}
+  button{font-family:'Jost',sans-serif;cursor:pointer}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+  .viewer-badge{font-family:'Jost',sans-serif;font-size:.85rem;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .link-btn{background:none;border:none;color:var(--rose-dark);text-decoration:underline;font-size:.9rem;padding:6px}
+  /* progress + filters (family view only) */
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:.06em;color:var(--rose-dark);margin-bottom:6px}
+  .progress-track{height:10px;background:#f3e6e8;border-radius:999px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--blush-deep),var(--rose));width:0%;transition:width .3s}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .filter-btn{font-size:.85rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .filter-btn.active{background:var(--rose);color:#fff;border-color:var(--rose)}
+  /* items */
+  .item{border-bottom:1px solid var(--line);padding:24px 2px}
+  .item:last-child{border-bottom:none}
+  .item h2{margin:0 0 4px;font-size:1.35rem;color:var(--rose-dark);font-weight:600}
+  .tag{display:inline-block;font-family:'Jost',sans-serif;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);border:1px solid var(--blush-deep);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .item p{margin:6px 0}
+  .price{font-weight:600;color:var(--rose-dark)}
+  .note{font-style:italic;color:var(--muted);font-size:.95em}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;background:var(--ivory)}
+  .gallery figcaption{font-size:.78rem;color:var(--muted);line-height:1.35;padding-top:5px}
+  .gallery.single{grid-template-columns:repeat(2,1fr)}
+  .pick-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .pick-status{font-family:'Jost',sans-serif;font-size:.9rem;flex:1;min-width:160px}
+  .pick-btn{padding:10px 18px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:#fff;font-size:.92rem}
+  .pick-btn.release{background:#fff;color:var(--rose-dark);border-color:var(--blush-deep)}
+  .footer{text-align:center;margin-top:32px;color:var(--muted)}
+  .sync-note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:10px}
+  @media (max-width:560px){
+    h1{font-size:2.4rem}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .gallery img{height:130px}
+    .picker-grid{grid-template-columns:1fr}
+    .picker-btn.wide{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ OPENING / WHO'S LOOKING ============ -->
+  <section id="picker-screen">
+    <h1>Hanna&rsquo;s Christmas Wishlist</h1>
+    <p class="subtitle">Christmas 2026</p>
+    <div class="rule"></div>
+    <div class="card">
+      <p style="text-align:center;margin-top:0">Welcome! Before you look around, please tell us who&rsquo;s looking, so we can keep track of things for you.</p>
+      <div class="picker-grid">
+        <button class="picker-btn" data-viewer="Mom">Mom</button>
+        <button class="picker-btn" data-viewer="Dad">Dad</button>
+        <button class="picker-btn" data-viewer="Gabriel">Gabriel</button>
+        <button class="picker-btn" data-viewer="Matthew">Matthew</button>
+        <button class="picker-btn wide" data-viewer="Hanna">I&rsquo;m Hanna</button>
+      </div>
+      <p class="small" style="text-align:center">Picking a name saves your place on this device, so you can come back later and pick up where you left off.</p>
+    </div>
+    <div class="intro">
+      <p><strong>Sizes &amp; preferences, for everything on this list:</strong> tops &amp; bottoms size M&ndash;XL &mdash; Hanna likes an oversized fit, so XL is great for baggy styles. Plain and simple is best &mdash; no big logos, no patterns. A very small or faded graphic is fine.</p>
+      <p class="muted">Prices are in Canadian dollars where shown, and can shift a little. Pictures are from Hanna&rsquo;s own Pinterest boards, to show the style she means.</p>
+    </div>
+  </section>
+
+  <!-- ============ WISHLIST ============ -->
+  <section id="list-screen" hidden>
+    <h1>Hanna&rsquo;s Christmas Wishlist</h1>
+    <p class="subtitle">Christmas 2026</p>
+    <div class="rule"></div>
+
+    <div class="topbar">
+      <span class="viewer-badge" id="viewer-badge"></span>
+      <button class="link-btn" id="switch-viewer">Switch who&rsquo;s looking</button>
+    </div>
+
+    <!-- Family view only: progress + filters. Hidden entirely in Hanna view. -->
+    <div id="family-tools" hidden>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label"></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="filters" id="filters"></div>
+      <p class="small" id="family-help"></p>
+    </div>
+
+    <div id="hanna-note" class="intro" hidden>
+      <p style="margin:0">Hi Hanna &mdash; this is your clean view of the list, just for you.</p>
+    </div>
+
+    <div id="items"></div>
+
+    <div class="footer">
+      <p>Love, Hanna</p>
+      <p class="small">Thank you for looking &mdash; anything simple and plain makes her happy.</p>
+    </div>
+    <p class="sync-note" id="sync-note"></p>
+  </section>
+
+</div>
+
+<script>
+/* =====================================================================
+   SYNC — FIREBASE CONFIG PLACEHOLDER
+   ---------------------------------------------------------------------
+   Claims are stored in localStorage for now, so they save on this
+   device only.
+   Sync goes live once a Firebase Realtime Database config is added
+   below: fill in FIREBASE_CONFIG with the real project values, and
+   the code will use Firebase Realtime Database instead, so claims
+   update live for everyone who opens the page. No config has been
+   invented here — these fields are intentionally left empty.
+   ===================================================================== */
+var FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+var FIREBASE_ENABLED = Boolean(
+  FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL
+);
+
+/* ---------------- Data: 17 items ---------------- */
+var ITEMS = [
+  {
+    id: 1, title: "Headphones", category: "Tech",
+    details: "Over-ear headphones with really good noise cancelling (ANC).",
+    notes: ["No swivel hinges — the earcups must not swivel flat.", "Please stay away from JBL.", "Under $180 if it is a Christmas gift."],
+    images: []
+  },
+  {
+    id: 2, title: "Baggy plain sweaters & hoodies", category: "Clothes",
+    details: "Baggy / oversized sweaters and hoodies, plain with no big logos or patterns. Size M–XL.",
+    notes: ["Nike crewnecks are fine too — light pink, navy and chocolate brown are the ones she likes."],
+    images: [
+      {src:"https://i.pinimg.com/236x/d6/2e/96/d62e96a62721f479cd979e3f0a06f6c3.jpg", alt:"Pink Nike crewneck sweatshirt, folded, small white swoosh"},
+      {src:"https://i.pinimg.com/236x/1d/b1/81/1db181b9c200be3280a1fd2cfef6307a.jpg", alt:"Dark navy Nike crewneck sweatshirt on a hanger, white swoosh"},
+      {src:"https://i.pinimg.com/236x/02/f8/74/02f8747bcf65a396f597672a0ff1932e.jpg", alt:"Brown Nike crewneck sweatshirt, arched NIKE text, on a hanger"}
+    ]
+  },
+  {
+    id: 3, title: "Baggy sweatpants", category: "Clothes",
+    details: "Baggy sweatpants, size M–XL. Plain and comfortable, no big logos.",
+    notes: [],
+    images: [
+      {src:"https://i.pinimg.com/236x/8b/6d/24/8b6d2486d76b8783aab79aaecabba6de.jpg", alt:"Gap sweatpants, three pairs stacked — pink, light grey and navy"},
+      {src:"https://i.pinimg.com/236x/f2/c8/28/f2c828486e2777d0219714e3511eadc4.jpg", alt:"Grey Roots sweatpants, ROOTS on the back waistband"},
+      {src:"https://i.pinimg.com/236x/b6/66/3b/b6663b198e3328a74da3625f99dc10e8.jpg", alt:"Dark grey folded pants"}
+    ]
+  },
+  {
+    id: 4, title: "Matching loungewear sets", category: "Clothes",
+    details: "Matching two-piece loungewear / sweatsuits, size M–XL. The styles she likes most:",
+    notes: ["Juicy Couture velour tracksuits", "Nike fleece sets", "Gap sets", "Aeropostale sets", "Colours: black, hot pink, grey, dark green, cream, navy"],
+    images: [
+      {src:"https://i.pinimg.com/236x/50/79/87/507987313ce2d4e30b60e6e44f0765e9.jpg", alt:"Red and pink Juicy Couture velour tracksuits, two women back-to-back"},
+      {src:"https://i.pinimg.com/236x/9c/64/3e/9c643e860e6bafcf53198ae8a6e45109.jpg", alt:"Black Juicy Couture velvet tracksuit flat lay, gold crown and logo"},
+      {src:"https://i.pinimg.com/236x/d7/41/60/d74160d91a97612fa81124f2e5526517.jpg", alt:"Light pink Gap zip-up hoodie and joggers, large GAP lettering"},
+      {src:"https://i.pinimg.com/236x/d3/fd/a3/d3fda3a17b9239bb6ef7e4534b167c64.jpg", alt:"Black Aeropostale zip-up and joggers, mirror selfie"},
+      {src:"https://i.pinimg.com/236x/69/d7/14/69d714636d10c0092f48b4355ec5cd59.jpg", alt:"Hot pink Nike fleece crewneck and joggers, with tags, flat lay"},
+      {src:"https://i.pinimg.com/236x/8c/d3/57/8cd3575d7219bb0215c0860010aa8b0c.jpg", alt:"Cream and white Nike hoodie and joggers set, flat lay"},
+      {src:"https://i.pinimg.com/236x/1f/91/63/1f916385948836bd68dab93b310e7cf7.jpg", alt:"Light pink wide-leg sweatpants with pink cardigan and white tank"},
+      {src:"https://i.pinimg.com/236x/b1/22/25/b122251162f5dccf6b610dd743824e62.jpg", alt:"Light grey and white sweatsuit, mirror selfie"},
+      {src:"https://i.pinimg.com/236x/a0/c8/e4/a0c8e4d1a4b23e04ec1b67f5cf91f427.jpg", alt:"Black velour tracksuit with fur-trim hood and pom-poms, on hangers"},
+      {src:"https://i.pinimg.com/236x/37/9d/7c/379d7c81023fd4e06a9f6abe6945fd38.jpg", alt:"Dark green zip-up two-piece athleisure set, mirror selfie"}
+    ]
+  },
+  {
+    id: 5, title: "Shirts — BAPE tees", category: "Clothes",
+    details: "BAPE graphic tees, size M–XL.",
+    notes: ["White BAPE tee with the ape head", "Black BAPE ladies tee, large pink camo ape head", "White BAPE x Pink Panther tee"],
+    images: [
+      {src:"https://i.pinimg.com/236x/9c/c5/a4/9cc5a4e72dfa40ce7784344f544dd487.jpg", alt:"White BAPE A Bathing Ape graphic tee, ape head"},
+      {src:"https://i.pinimg.com/236x/64/a5/bd/64a5bdc53024ab6e37a30b92842e89ee.jpg", alt:"Black BAPE ladies tee, large pink camo ape head"},
+      {src:"https://i.pinimg.com/236x/f2/fd/0c/f2fd0cf5b4846d7059556718d6bd91ec.jpg", alt:"White BAPE x Pink Panther tee, ape and Pink Panther graphic"}
+    ]
+  },
+  {
+    id: 6, title: "Pants — track pants & yoga pants", category: "Clothes",
+    details: "Track pants and flared yoga pants, size M–XL.",
+    notes: ["Nike track pants", "Victoria's Secret PINK flared yoga pants"],
+    images: [
+      {src:"https://i.pinimg.com/236x/a2/ed/30/a2ed30a6c8110f2b63ed9ac378581f5c.jpg", alt:"Green Nike woven track pants, white side stripe, white sneakers"},
+      {src:"https://i.pinimg.com/236x/7c/f7/4b/7cf74bc1466db216fa373b86ac07d57b.jpg", alt:"Light grey Victoria's Secret PINK flared leggings / yoga pants, PINK waistband"}
+    ]
+  },
+  {
+    id: 7, title: "Shorts", category: "Clothes",
+    details: "Shorts, size M–XL.",
+    notes: ["Nike fleece shorts, pink", "Grey biker shorts", "Roots red shorts"],
+    images: []
+  },
+  {
+    id: 8, title: "Shoes — Nike Vomero", category: "Shoes & Accessories",
+    details: "One pair of shoes only — Nike Vomero, black and white.",
+    notes: ["She is getting Crocs, Dunks and Uggs herself, so please do not buy those."],
+    images: []
+  },
+  {
+    id: 9, title: "Coach shoulder purse", category: "Shoes & Accessories",
+    details: "A Coach shoulder purse, similar in style to the Guess one she already has. Pink, beige, brown or black — shoulder bags, totes and satchels, with bows, charms or monogram.",
+    notes: [],
+    images: [
+      {src:"https://i.pinimg.com/236x/f0/e3/87/f0e38740f0323861295e28a6a4969524.jpg", alt:"Coach signature handbag, cream and brown, braided handles, flower and cherry charms"},
+      {src:"https://i.pinimg.com/236x/c1/cb/41/c1cb4125053d5aabe67040a1e9b3f679.jpg", alt:"Light pink and cream Juicy Couture handbag, heart charms, pink plush charm"},
+      {src:"https://i.pinimg.com/236x/ea/7b/f5/ea7bf54ce5daa500878986b35b6db59b.jpg", alt:"Vintage Coach signature shoulder bag, tan and pink, pink scarf tied to the handle"},
+      {src:"https://i.pinimg.com/236x/43/40/2c/43402cef3cdf55ced68b8076679b11c9.jpg", alt:"Black Juicy Couture handbag, white crest, large black bow, gold heart charm"},
+      {src:"https://i.pinimg.com/236x/bf/79/6a/bf796a344e7b3407001df1420eef6e6b.jpg", alt:"Pink and black Juicy Couture handbag, crest, black handles, bow on the side"},
+      {src:"https://i.pinimg.com/236x/1d/83/12/1d83124f19ee67f89a2c801a78c881d6.jpg", alt:"Coach signature tote, tan and brown, light blue trim and handles, green flower charm"},
+      {src:"https://i.pinimg.com/236x/5a/cc/8b/5acc8b8c7259d9b031135bb2110e2ec2.jpg", alt:"Cream and brown Coach signature shoulder bag with buckle, white flower charm, on a couch"},
+      {src:"https://i.pinimg.com/236x/db/d9/36/dbd9365c8edb667544153cdb5d6616a6.jpg", alt:"Brown Coach signature handbag, leopard-print scarf around the handle, gold chain and cherry charms"}
+    ]
+  },
+  {
+    id: 10, title: "iPhone 16 Pro Max or 17 Pro Max", category: "Tech",
+    details: "iPhone 16 Pro Max OR iPhone 17 Pro Max.",
+    notes: ["Black only, please."],
+    images: []
+  },
+  {
+    id: 11, title: "Portable charger for MacBook", category: "Tech",
+    details: "A portable charger / power bank that can charge her MacBook.",
+    notes: ["Please check it works with a MacBook (USB-C) before buying."],
+    images: []
+  },
+  {
+    id: 12, title: "Huda Beauty Easy Bake Loose Powder — “Banana Bread”", category: "Beauty",
+    details: "Huda Beauty Easy Bake Loose Baking & Setting Powder, shade “Banana Bread”.",
+    prices: "About $54 at Sephora Canada — mini size about $33.",
+    notes: ["Where: Sephora Canada"],
+    images: []
+  },
+  {
+    id: 13, title: "Affinity Beauty contour", category: "Beauty",
+    details: "Contour from Affinity Beauty.",
+    notes: [],
+    images: []
+  },
+  {
+    id: 14, title: "Gift cards", category: "Gift Cards & Home",
+    details: "A gift card from any of these, any amount — she will pick out what she wants herself:",
+    notes: ["Sephora", "Garage", "Aritzia", "Amazon", "Shein", "Chapters / any bookstore", "Winners"],
+    images: []
+  },
+  {
+    id: 15, title: "Cute chopsticks", category: "Gift Cards & Home",
+    details: "Cute chopsticks, pink or black.",
+    notes: ["Personalized if possible.", "Where: Spencer's, Bramalea City Centre"],
+    images: []
+  },
+  {
+    id: 16, title: "Victoria's Secret sleep set", category: "Clothes",
+    details: "A Victoria's Secret sleep set — soft, plain pajama / loungewear set, size M–XL.",
+    notes: [],
+    images: []
+  },
+  {
+    id: 17, title: "Church clothes", category: "Church",
+    details: "Church clothes — soft, feminine, polished, modest and elegant. Palette: cream / ivory, white, black, pale pink, and one pale-blue floral.",
+    notes: ["Long maxi skirts and full-length wide-leg trousers", "High / covered necklines, long sleeves and cardigans", "Fitted bodice with flared, peplum or flowy skirts", "Knit, textured peplum, sheer / flowy and tiered floral styles"],
+    images: [
+      {src:"https://i.pinimg.com/236x/59/e7/55/59e755b07e6597c3ac470d1f25983602.jpg", alt:"White sleeveless peplum top, cream wide-leg pants, mirror selfie"},
+      {src:"https://i.pinimg.com/236x/b4/71/5d/b4715d38ffe3249e1a3aeba3ed66a7af.jpg", alt:"Pink sheer top, pink and white floral long maxi skirt — Sunday church outfit"},
+      {src:"https://i.pinimg.com/236x/7d/d6/ee/7dd6eea135c2d86dc36c3ba71f7feb89.jpg", alt:"White button-up top and long black maxi skirt, standing in an open wardrobe"},
+      {src:"https://i.pinimg.com/236x/97/58/5e/97585e2b89bd14e2ce7040761ee5bef9.jpg", alt:"White zip-up top and long black maxi skirt, in a closet"},
+      {src:"https://i.pinimg.com/236x/9f/cc/fc/9fccfcc2947dd75f08e7cdb0dcb05c21.jpg", alt:"Cream button cardigan, black wide-leg pants, mirror selfie by a door"}
+    ]
+  }
+];
+
+/* ---------------- State ---------------- */
+var VIEWER_KEY = "christmasWishlist.viewer";
+var CLAIMS_KEY = "christmasWishlist.claims.v1";
+var viewer = localStorage.getItem(VIEWER_KEY) || null;
+var claims = {};           /* { itemId: "Mom" | "Dad" | "Gabriel" | "Matthew" } */
+var activeFilter = "All";
+var CATEGORIES = ["All", "Clothes", "Shoes & Accessories", "Tech", "Beauty", "Gift Cards & Home", "Church"];
+
+function isHanna(){ return viewer === "Hanna"; }
+
+/* ---------------- Claims storage ----------------
+   localStorage for now. If FIREBASE_CONFIG is filled in, the
+   Firebase Realtime Database path below is used instead, so
+   claims update live for everyone. */
+var firebaseDB = null;
+function loadClaims(){
+  try {
+    var raw = localStorage.getItem(CLAIMS_KEY);
+    if (raw) claims = JSON.parse(raw) || {};
+  } catch(e){ claims = {}; }
+}
+function saveClaims(){
+  if (FIREBASE_ENABLED && firebaseDB) {
+    firebaseDB.ref("claims").set(claims);
+  } else {
+    try { localStorage.setItem(CLAIMS_KEY, JSON.stringify(claims)); } catch(e){}
+  }
+  render();
+}
+function initFirebaseIfConfigured(){
+  if (!FIREBASE_ENABLED) return;
+  /* Load the Firebase compat SDKs only when a real config is present. */
+  function loadScript(src, done){
+    var s = document.createElement("script"); s.src = src; s.onload = done; s.onerror = done;
+    document.head.appendChild(s);
+  }
+  loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js", function(){
+    loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js", function(){
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        firebaseDB = firebase.database();
+        firebaseDB.ref("claims").on("value", function(snap){
+          claims = snap.val() || {};
+          render();
+        });
+      } catch(e){ firebaseDB = null; }
+    });
+  });
+}
+
+/* ---------------- Rendering ---------------- */
+var pickerScreen = document.getElementById("picker-screen");
+var listScreen = document.getElementById("list-screen");
+var itemsEl = document.getElementById("items");
+var filtersEl = document.getElementById("filters");
+
+function showPicker(){
+  pickerScreen.hidden = false;
+  listScreen.hidden = true;
+}
+function showList(){
+  pickerScreen.hidden = true;
+  listScreen.hidden = false;
+  document.getElementById("viewer-badge").textContent =
+    isHanna() ? "Looking as: Hanna" : "Looking as: " + viewer;
+  document.getElementById("family-tools").hidden = isHanna();
+  document.getElementById("hanna-note").hidden = !isHanna();
+  /* Family-only text is set here in JS, never in the static HTML,
+     so Hanna's view contains no claimed / picking text at all. */
+  if (!isHanna()) {
+    document.getElementById("family-help").textContent =
+      "Tap “Claim this” on something you’d like to get her — it will show as picked for everyone else, so no two people buy the same thing. Changed your mind? Tap “Unclaim” to free it up again.";
+  }
+  document.getElementById("sync-note").textContent = FIREBASE_ENABLED
+    ? "Claims update live for everyone."
+    : "Claims are saved on this device for now — they will update live for everyone once the Firebase database is connected.";
+  renderFilters();
+  render();
+}
+function renderFilters(){
+  filtersEl.innerHTML = "";
+  CATEGORIES.forEach(function(cat){
+    var b = document.createElement("button");
+    b.className = "filter-btn" + (cat === activeFilter ? " active" : "");
+    b.textContent = cat;
+    b.addEventListener("click", function(){ activeFilter = cat; renderFilters(); render(); });
+    filtersEl.appendChild(b);
+  });
+}
+function render(){
+  if (listScreen.hidden) return;
+  var hanna = isHanna();
+  /* Progress — family view only. Hanna view never shows it. */
+  if (!hanna) {
+    var claimedCount = Object.keys(claims).length;
+    document.getElementById("progress-label").textContent =
+      claimedCount + " of 17 claimed";
+    document.getElementById("progress-fill").style.width =
+      Math.round(claimedCount / 17 * 100) + "%";
+  }
+  itemsEl.innerHTML = "";
+  ITEMS.forEach(function(item){
+    if (!hanna && activeFilter !== "All" && item.category !== activeFilter) return;
+    var div = document.createElement("article");
+    div.className = "item";
+    var html = "";
+    html += '<span class="tag">' + item.category + '</span>';
+    html += "<h2>" + item.id + ". " + item.title + "</h2>";
+    html += "<p>" + item.details + "</p>";
+    if (item.prices) html += '<p class="price">' + item.prices + "</p>";
+    if (item.notes && item.notes.length) {
+      html += "<ul>";
+      item.notes.forEach(function(n){ html += "<li>" + n + "</li>"; });
+      html += "</ul>";
+    }
+    if (item.images && item.images.length) {
+      html += '<div class="gallery' + (item.images.length <= 2 ? " single" : "") + '">';
+      item.images.forEach(function(img){
+        html += "<figure><img src=\"" + img.src + "\" alt=\"" + img.alt.replace(/"/g, "&quot;") + "\" loading=\"lazy\" referrerpolicy=\"no-referrer\"><figcaption>" + img.alt + "</figcaption></figure>";
+      });
+      html += "</div>";
+      html += '<p class="small">Pictures from Hanna&rsquo;s Pinterest boards, to show the style she means.</p>';
+    }
+    /* Claim UI — family view only. Hanna view gets none of this:
+       no status text, no buttons, nothing about who picked what. */
+    if (!hanna) {
+      var claimedBy = claims[item.id] || null;
+      html += '<div class="pick-row">';
+      if (claimedBy) {
+        html += '<span class="pick-status">Picked by ' + claimedBy + '</span>';
+        html += '<button class="pick-btn release" data-unclaim="' + item.id + '">Unclaim</button>';
+      } else {
+        html += '<span class="pick-status">Not picked yet</span>';
+        html += '<button class="pick-btn" data-claim="' + item.id + '">Claim this</button>';
+      }
+      html += "</div>";
+    }
+    div.innerHTML = html;
+    itemsEl.appendChild(div);
+  });
+  /* Wire claim buttons (family view only). */
+  itemsEl.querySelectorAll("[data-claim]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = Number(btn.getAttribute("data-claim"));
+      var item = ITEMS.filter(function(i){ return i.id === id; })[0];
+      if (confirm("Claim “" + item.title + "” as " + viewer + "? It will show as picked for everyone else.")) {
+        claims[id] = viewer;
+        saveClaims();
+      }
+    });
+  });
+  itemsEl.querySelectorAll("[data-unclaim]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = Number(btn.getAttribute("data-unclaim"));
+      var item = ITEMS.filter(function(i){ return i.id === id; })[0];
+      if (confirm("Unclaim “" + item.title + "”? It will show as not picked again.")) {
+        delete claims[id];
+        saveClaims();
+      }
+    });
+  });
+}
+
+/* ---------------- Viewer picker ---------------- */
+document.querySelectorAll(".picker-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    viewer = btn.getAttribute("data-viewer");
+    try { localStorage.setItem(VIEWER_KEY, viewer); } catch(e){}
+    activeFilter = "All";
+    showList();
+  });
+});
+document.getElementById("switch-viewer").addEventListener("click", function(){
+  showPicker();
+});
+
+/* ---------------- Init ---------------- */
+loadClaims();
+initFirebaseIfConfigured();
+if (viewer) { showList(); }
+</script>
+</body>
+</html>
