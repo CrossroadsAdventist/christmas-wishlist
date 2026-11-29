@@ -17,7 +17,7 @@ step. It is mobile-friendly.
   and hides *all* claimed status — no ticks, no who claimed what, no
   progress — so Christmas stays a surprise for her.
 - **Family view:** shows claimed status and who claimed each item, a
-  progress bar ("X of 17 claimed"), filters by category, and
+  progress bar ("X of 18 claimed"), filters by category, and
   Claim / Unclaim buttons (with a confirm step). Claiming an item shows
   it as picked for everyone else, so no two people buy the same thing.
 

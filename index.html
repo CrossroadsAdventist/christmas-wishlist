@@ -168,7 +168,7 @@ var FIREBASE_ENABLED = Boolean(
   FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL
 );
 
-/* ---------------- Data: 17 items ---------------- */
+/* ---------------- Data: 18 items ---------------- */
 var ITEMS = [
   {
     id: 1, title: "Headphones", category: "Tech",
@@ -313,6 +313,12 @@ var ITEMS = [
       {src:"https://i.pinimg.com/236x/97/58/5e/97585e2b89bd14e2ce7040761ee5bef9.jpg", alt:"White zip-up top and long black maxi skirt, in a closet"},
       {src:"https://i.pinimg.com/236x/9f/cc/fc/9fccfcc2947dd75f08e7cdb0dcb05c21.jpg", alt:"Cream button cardigan, black wide-leg pants, mirror selfie by a door"}
     ]
+  },
+  {
+    id: 18, title: "Cash gift", category: "Gift Cards & Home",
+    details: "If you don't have time to shop, a cash gift is lovely too — any amount, and I'll put it toward something on this list.",
+    notes: ["Around $30 — about enough for the Huda mini powder (about $33), the cute chopsticks, or toward a gift card", "Around $50 — about enough for the full-size Huda powder (about $54), a loungewear set, or a sleep set", "Around $100 — a good chunk toward the headphones (under $180) or the Nike Vomero shoes", "Any amount — it all helps, including toward the bigger things like the iPhone"],
+    images: []
   }
 ];
 
@@ -412,9 +418,9 @@ function render(){
   if (!hanna) {
     var claimedCount = Object.keys(claims).length;
     document.getElementById("progress-label").textContent =
-      claimedCount + " of 17 claimed";
+      claimedCount + " of 18 claimed";
     document.getElementById("progress-fill").style.width =
-      Math.round(claimedCount / 17 * 100) + "%";
+      Math.round(claimedCount / 18 * 100) + "%";
   }
   itemsEl.innerHTML = "";
   ITEMS.forEach(function(item){
