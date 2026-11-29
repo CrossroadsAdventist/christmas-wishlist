@@ -517,10 +517,15 @@ document.getElementById("switch-viewer").addEventListener("click", function(){
   showPicker();
 });
 
-/* ---------------- Init ---------------- */
+/* ---------------- Init ----------------
+   Always show the who's-looking picker first, every visit —
+   even if this device picked a name before. That way Mom, Dad,
+   Gabrielle and Matthew always see it at the beginning, and
+   Hanna can check it too. Picking a name still saves it, and
+   "Switch who's looking" still works from the list. */
 loadClaims();
 initFirebaseIfConfigured();
-if (viewer) { showList(); }
+showPicker();
 </script>
 </body>
 </html>
