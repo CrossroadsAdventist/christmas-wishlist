@@ -10,7 +10,7 @@ step. It is mobile-friendly.
 
 ## How it works
 
-- **Opening screen:** "Who's looking?" — Mom, Dad, Gabriel, Matthew,
+- **Opening screen:** "Who's looking?" — Mom, Dad, Gabrielle, Matthew,
   plus "I'm Hanna". The choice is saved on that device, so the person
   can come back later and pick up where they left off.
 - **Hanna view:** shows the full list with pictures, prices and details,

@@ -51,7 +51,13 @@
   .note{font-style:italic;color:var(--muted);font-size:.95em}
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
   .gallery figure{margin:0}
-  .gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;background:var(--ivory)}
+  .gallery img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;background:var(--ivory);cursor:zoom-in}
+  /* lightbox — tap a picture to enlarge it */
+  #lightbox{position:fixed;inset:0;background:rgba(40,25,28,.88);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  #lightbox[hidden]{display:none}
+  #lightbox img{max-width:92vw;max-height:86vh;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,.4)}
+  #lightbox-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:2.2rem;line-height:1;padding:8px;cursor:pointer}
+  #lightbox-hint{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:rgba(255,255,255,.85);font-family:'Jost',sans-serif;font-size:.85rem}
   .gallery figcaption{font-size:.78rem;color:var(--muted);line-height:1.35;padding-top:5px}
   .gallery.single{grid-template-columns:repeat(2,1fr)}
   .pick-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -82,7 +88,7 @@
       <div class="picker-grid">
         <button class="picker-btn" data-viewer="Mom">Mom</button>
         <button class="picker-btn" data-viewer="Dad">Dad</button>
-        <button class="picker-btn" data-viewer="Gabriel">Gabriel</button>
+        <button class="picker-btn" data-viewer="Gabrielle">Gabrielle</button>
         <button class="picker-btn" data-viewer="Matthew">Matthew</button>
         <button class="picker-btn wide" data-viewer="Hanna">I&rsquo;m Hanna</button>
       </div>
@@ -128,6 +134,13 @@
     <p class="sync-note" id="sync-note"></p>
   </section>
 
+</div>
+
+<!-- Lightbox: enlarged picture view -->
+<div id="lightbox" hidden role="dialog" aria-label="Enlarged picture">
+  <button id="lightbox-close" aria-label="Close enlarged picture">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+  <p id="lightbox-hint">Tap anywhere to close</p>
 </div>
 
 <script>
@@ -307,7 +320,7 @@ var ITEMS = [
 var VIEWER_KEY = "christmasWishlist.viewer";
 var CLAIMS_KEY = "christmasWishlist.claims.v1";
 var viewer = localStorage.getItem(VIEWER_KEY) || null;
-var claims = {};           /* { itemId: "Mom" | "Dad" | "Gabriel" | "Matthew" } */
+var claims = {};           /* { itemId: "Mom" | "Dad" | "Gabrielle" | "Matthew" } */
 var activeFilter = "All";
 var CATEGORIES = ["All", "Clothes", "Shoes & Accessories", "Tech", "Beauty", "Gift Cards & Home", "Church"];
 
@@ -465,6 +478,31 @@ function render(){
     });
   });
 }
+
+/* ---------------- Lightbox: tap a picture to enlarge it ---------------- */
+var lightbox = document.getElementById("lightbox");
+var lightboxImg = document.getElementById("lightbox-img");
+function openLightbox(src, alt){
+  /* Try the larger 564px version first (same Pinterest image), fall back to the shown size. */
+  var big = src.replace("/236x/", "/564x/");
+  lightboxImg.onerror = function(){ lightboxImg.onerror = null; lightboxImg.src = src; };
+  lightboxImg.src = big;
+  lightboxImg.alt = alt || "";
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox(){
+  lightbox.hidden = true;
+  lightboxImg.src = "";
+  document.body.style.overflow = "";
+}
+itemsEl.addEventListener("click", function(e){
+  var img = e.target.closest ? e.target.closest(".gallery img") : null;
+  if (img) openLightbox(img.src, img.alt);
+});
+lightbox.addEventListener("click", closeLightbox);
+document.getElementById("lightbox-close").addEventListener("click", function(e){ e.stopPropagation(); closeLightbox(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
 
 /* ---------------- Viewer picker ---------------- */
 document.querySelectorAll(".picker-btn").forEach(function(btn){
