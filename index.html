@@ -179,7 +179,7 @@ var FIREBASE_ENABLED = Boolean(
   FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL
 );
 
-/* ---------------- Data: 18 items ---------------- */
+/* ---------------- Data: 19 items ---------------- */
 var ITEMS = [
   {
     id: 1, title: "Headphones", category: "Tech",
@@ -328,7 +328,13 @@ var ITEMS = [
   {
     id: 18, title: "Cash gift", category: "Gift Cards & Home",
     details: "If you don't have time to shop, a cash gift is lovely too — any amount helps, and I'll put it toward something on this list. These are rough guides only, prices vary by store:",
-    notes: ["Headphones — under $180", "Baggy sweaters / hoodies — roughly $30–$60 each", "Baggy sweatpants — roughly $30–$50", "Matching loungewear sets — roughly $50–$90", "BAPE tees — roughly $60–$120", "Track pants / yoga pants — roughly $30–$60", "Shorts — roughly $25–$40", "Nike Vomero shoes, black and white — roughly $150–$180", "Coach shoulder purse — roughly $150–$450 depending on the store (outlet is much less than retail)", "iPhone 16 / 17 Pro Max, black — roughly $1,500 and up, so any amount toward it helps", "Portable charger for MacBook — roughly $30–$80", "Huda Beauty powder, Banana Bread — about $54 full size, about $33 mini", "Affinity Beauty contour — roughly $20–$40", "Gift cards — any amount", "Cute chopsticks — roughly $10–$20", "Victoria's Secret sleep set — roughly $50–$70", "Church clothes — roughly $50–$100 per outfit"],
+    notes: ["Headphones — under $180", "AirPods Pro — roughly $300–$350", "Baggy sweaters / hoodies — roughly $30–$60 each", "Baggy sweatpants — roughly $30–$50", "Matching loungewear sets — roughly $50–$90", "BAPE tees — roughly $60–$120", "Track pants / yoga pants — roughly $30–$60", "Shorts — roughly $25–$40", "Nike Vomero shoes, black and white — roughly $150–$180", "Coach shoulder purse — roughly $150–$450 depending on the store (outlet is much less than retail)", "iPhone 16 / 17 Pro Max, black — roughly $1,500 and up, so any amount toward it helps", "Portable charger for MacBook — roughly $30–$80", "Huda Beauty powder, Banana Bread — about $54 full size, about $33 mini", "Affinity Beauty contour — roughly $20–$40", "Gift cards — any amount", "Cute chopsticks — roughly $10–$20", "Victoria's Secret sleep set — roughly $50–$70", "Church clothes — roughly $50–$100 per outfit"],
+    images: []
+  },
+  {
+    id: 19, title: "AirPods Pro", category: "Tech",
+    details: "AirPods Pro — the ones with the little silicone ear tips (suction cups) that seal in your ear, not the regular hard-plastic AirPods.",
+    notes: ["With active noise cancelling, please.", "Roughly $300–$350, prices vary by store — the newest Pro model is fine."],
     images: []
   }
 ];
@@ -429,9 +435,9 @@ function render(){
   if (!hanna) {
     var claimedCount = Object.keys(claims).length;
     document.getElementById("progress-label").textContent =
-      claimedCount + " of 18 claimed";
+      claimedCount + " of 19 claimed";
     document.getElementById("progress-fill").style.width =
-      Math.round(claimedCount / 18 * 100) + "%";
+      Math.round(claimedCount / 19 * 100) + "%";
   }
   itemsEl.innerHTML = "";
   ITEMS.forEach(function(item){
